@@ -1,0 +1,15 @@
+
+
+# dbt artifacts
+target/
+dbt_packages/
+logs/
+
+# Snowflake credentials
+profiles.yml
+.env
+
+# Python
+venv/
+__pycache__/
+*.pyc

@@ -1,0 +1,42 @@
+
+name: 'DBT_SNOWFLAKE'
+version: '1.0.0'
+
+# This setting configures which "profile" dbt uses for this project.
+profile: 'DBT_SNOWFLAKE'
+
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+
+
+models:
+  DBT_SNOWFLAKE:
+    # Config indicated by + and applies to all files under models/example/
+    example:
+      +schema: staging
+      +materialized: view
+    
+    bronze:
+      +schema: bronze
+      +materialized: incremental
+
+    silver:
+      +schema: silver
+      +materialized: table
+
+    gold:
+      +schema: gold
+      +materialized: table 
+      ephemeral:
+        +materialized: ephemeral 
+      
